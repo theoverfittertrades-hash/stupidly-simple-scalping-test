@@ -1,0 +1,8 @@
+# Price files: not ours to share. src/download_data.py fetches them.
+data/*.csv.gz
+data/*.log
+
+__pycache__/
+*.pyc
+.DS_Store
+.venv/

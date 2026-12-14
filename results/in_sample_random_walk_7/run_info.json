@@ -1,0 +1,154 @@
+{
+ "phase": "in_sample",
+ "random_walk_seed": 7,
+ "start": "2019-01-01",
+ "end": "2024-01-01",
+ "run_at": "2026-12-13T06:11:30+00:00",
+ "fingerprints": {
+  "src/market_data.py": "2976d2a0d5f555988dfa90ca9ae675c1bd6a3ab7b5961ce53abd9f3ec8d528a9",
+  "src/opening_range.py": "1f4695e8fb670d5d4de36233231ef22536993fee2cc78414bc68f4b3c43d8ca7",
+  "src/ladder.py": "308b1bbddae71e1defb54ff59ebd6d32744f2061ff6893763e25558209262ae6",
+  "src/stats.py": "c2596837638a4d5ac6c6670b51eef31d41d8a80cd1c9638e59368683ba6809ae",
+  "src/experiments.py": "2ef00683b5c5a195ec45ac818c58c421c9f1371f1dd6e611611aa857f806fdde"
+ },
+ "volatility_cuts": {
+  "low": 0.012492921322355906,
+  "high": 0.015863824092683845
+ },
+ "test1_pass_mark": {
+  "trades": 456,
+  "avg_R": -0.38595397072805787,
+  "gross_avg_R": 0.058310955049262675,
+  "random_runs_beaten": 703,
+  "random_runs": 1000,
+  "random_median_R": -0.4282213864041648,
+  "random_pool_gross_avg_R": 0.027091483249681084,
+  "passed": false,
+  "funnel": {
+   "trade": 456,
+   "no retest": 567,
+   "no displacement": 210,
+   "no direction": 23,
+   "data gaps": 2
+  }
+ },
+ "base_config": {
+  "range_start": 570,
+  "range_len": 15,
+  "disp": 1.5,
+  "disp_n": 20,
+  "entry": "close5",
+  "buffer": 0.1,
+  "partial": 0.5,
+  "breakeven": true,
+  "target_r": 3.0,
+  "last_entry": 690,
+  "exit_min": 720,
+  "cost": 1.0,
+  "spread_mult": 1.0,
+  "spread": "brief"
+ },
+ "plans": {
+  "A": {
+   "name": "A",
+   "first_lots": 1.5,
+   "adds": [],
+   "stop": "fixed",
+   "stop_pct": 0.0033,
+   "target": "price",
+   "target_pct": 0.0033,
+   "exit_min": 720,
+   "cost": 1.0,
+   "spread_mult": 1.0
+  },
+  "B": {
+   "name": "B",
+   "first_lots": 1.5,
+   "adds": [
+    [
+     0.0033,
+     3.0
+    ],
+    [
+     0.005,
+     6.0
+    ]
+   ],
+   "stop": "none",
+   "stop_pct": 0.0033,
+   "target": "dollars",
+   "target_pct": 0.0033,
+   "exit_min": 720,
+   "cost": 1.0,
+   "spread_mult": 1.0
+  },
+  "C-ladder": {
+   "name": "C-ladder",
+   "first_lots": 1.5,
+   "adds": [
+    [
+     0.0033,
+     3.0
+    ],
+    [
+     0.005,
+     6.0
+    ]
+   ],
+   "stop": "ladder",
+   "stop_pct": 0.0033,
+   "target": "dollars",
+   "target_pct": 0.0033,
+   "exit_min": 720,
+   "cost": 1.0,
+   "spread_mult": 1.0
+  },
+  "C-trail": {
+   "name": "C-trail",
+   "first_lots": 1.5,
+   "adds": [
+    [
+     0.0033,
+     3.0
+    ],
+    [
+     0.005,
+     6.0
+    ]
+   ],
+   "stop": "trail",
+   "stop_pct": 0.0033,
+   "target": "dollars",
+   "target_pct": 0.0033,
+   "exit_min": 720,
+   "cost": 1.0,
+   "spread_mult": 1.0
+  }
+ },
+ "account": 300000.0,
+ "risk_usd": 1500.0,
+ "costs": {
+  "XAUUSD": {
+   "spread": 0.25,
+   "slip": 0.1,
+   "commission": 0.07
+  },
+  "NAS100": {
+   "spread": null,
+   "slip": 0.5,
+   "commission": 0.0
+  },
+  "SPX": {
+   "spread": null,
+   "slip": 0.25,
+   "commission": 0.0
+  },
+  "EURUSD": {
+   "spread": null,
+   "slip": 1e-05,
+   "commission": 7e-05
+  }
+ },
+ "gold_days": 1258,
+ "seconds": 152
+}
